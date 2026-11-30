@@ -12,6 +12,7 @@ public interface IPictureStorage
     Task<(string? Path, string? Error)> SaveAsync(IFormFile file);
 
     Task DeleteAsync(string? picturePath);
+    long GetFreeBytes();
 
 }
 
@@ -34,8 +35,11 @@ public class PictureStorage : IPictureStorage
         [".mp3"] = (new[] { "audio/mpeg", "audio/mp3" }, MaxAudioBytes),
         [".m4a"] = (new[] { "audio/mp4", "audio/x-m4a", "audio/m4a" }, MaxAudioBytes),
         [".ogg"] = (new[] { "audio/ogg", "application/ogg" }, MaxAudioBytes),
+       
 
     };
+
+    private const long StorageQuotaBytes = 1024L * 1024 * 1024;   
 
     private readonly string _uploadDir;
 
@@ -85,5 +89,13 @@ public class PictureStorage : IPictureStorage
         
         return Task.CompletedTask;
     }
+
+     public long GetFreeBytes()
+    {
+        if (!Directory.Exists(_uploadDir)) return StorageQuotaBytes;
+        var used = Directory.EnumerateFiles(_uploadDir).Sum(f => new FileInfo(f).Length);
+        return Math.Max(0, StorageQuotaBytes - used);
+    }
+
 
 }
