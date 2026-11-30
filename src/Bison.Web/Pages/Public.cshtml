@@ -20,7 +20,6 @@
                 <form method="post" enctype="multipart/form-data">
                     <label for="Text">Observation</label>
                     <input type="text" asp-for="Text" />
-                    <small>Storage left: @((Storage.GetFreeBytes() / 1024.0 / 1024 / 1024).ToString("0.00")) GB</small>
                     <label for="NewTaxonId">Taxon</label>
                     <select asp-for="NewTaxonId">
                         <option value="">Choose taxon</option>
@@ -33,6 +32,7 @@
             <div>
                     <label for="Picture">Optionally, attach a picture (max 5 MB), video (max 150 MB) or audio (max 30 MB)</label>
                     <input type="file" asp-for="Picture" accept=".jpg,.jpeg,.png,.gif,.webp,.mp4,.webm,.mp3,.m4a,.ogg" />
+                    <div class="storage-left">Storage left (TO GET MORE, MOBILPAY US NR + 45 20 15 99 05): @((Storage.GetFreeBytes() / 1024.0 / 1024 / 1024).ToString("0.00")) GB</div>
                     <span class="text-danger" asp-validation-for="Picture"></span>
                     <label for="PictureLicense">License</label>
                     <select asp-for="PictureLicense" required>
