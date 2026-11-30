@@ -449,3 +449,11 @@ video.observation-media {
   max-height: 360px;
 }
 
+
+.storage-left {
+  display: block;
+  margin: 2px 0 6px 0;
+  color: #595959;
+  font-size: 13px;
+}
+
