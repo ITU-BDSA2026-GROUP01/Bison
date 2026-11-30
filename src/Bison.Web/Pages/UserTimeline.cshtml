@@ -1,5 +1,6 @@
 ﻿@page "/{author}"
 @model Bison.Web.Pages.UserTimelineModel
+@inject Bison.Web.IPictureStorage Storage
 @{
     ViewData["Title"] = "Bouffalant!";
     Layout = "Shared/_Layout";
@@ -26,6 +27,7 @@
         <div>
                 <label for="Picture">Picture, video or audio (optional)</label>
                 <input type="file" asp-for="Picture" accept=".jpg,.jpeg,.png,.gif,.webp,.mp4,.webm,.mp3,.m4a,.ogg" />
+                <small>Storage left: @((Storage.GetFreeBytes() / 1024.0 / 1024 / 1024).ToString("0.00")) GB</small>
                 <span class="text-danger" asp-validation-for="Picture"></span>
                 <label for="PictureLicense">License</label>
                 <select asp-for="PictureLicense" required>

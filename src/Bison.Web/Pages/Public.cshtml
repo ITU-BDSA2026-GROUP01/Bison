@@ -1,5 +1,6 @@
 ﻿@page "/"
 @model Bison.Web.Pages.PublicModel
+@inject Bison.Web.IPictureStorage Storage
 @{
     ViewData["Title"] = "Bouffalant!";
     Layout = "Shared/_Layout";
@@ -19,6 +20,7 @@
                 <form method="post" enctype="multipart/form-data">
                     <label for="Text">Observation</label>
                     <input type="text" asp-for="Text" />
+                    <small>Storage left: @((Storage.GetFreeBytes() / 1024.0 / 1024 / 1024).ToString("0.00")) GB</small>
                     <label for="NewTaxonId">Taxon</label>
                     <select asp-for="NewTaxonId">
                         <option value="">Choose taxon</option>
