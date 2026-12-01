@@ -29,3 +29,18 @@ There were no ethic decisions this week. : )
 # Branch Protocol
 
 When we are done with a new week, delete the old branches from current week - 1 week. Ie. Week 4 done, delete branches Week 3 and behind. 
+
+
+## End-to-end tests (Playwright)
+The end-to-end tests in test/BisonE2ETest use Playwright and run in a headless Chromium browser (no window is shown).
+Playwright and Chromium are installed automatically the first time the tests run, so no manual setup is needed. 
+An internet connection is required for that first download.
+
+Run them with:
+  ```bash
+    dotnet test test/BisonE2ETest
+  ```
+If the automatic install fails, install the browser manually after building:
+  ```bash
+    pwsh test/BisonE2ETest/bin/Debug/net8.0/playwright.ps1 install chromium
+  ```
