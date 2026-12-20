@@ -63,5 +63,5 @@ jobs:
           slot-name: 'Production'
           package: .
           startup-command: 'dotnet Bison.Web.dll'
-          clean: true
+          clean: false
           
