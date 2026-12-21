@@ -32,8 +32,7 @@ December 21, 2026
 
 The domain model describes the concepts Bison is about: users share
 observations of birds, and other users comment on them or propose a
-different taxon. Figure [1](#fig:domain){reference-type="ref"
-reference="fig:domain"} shows the model.
+different taxon. Figure [1](#fig:domain) shows the model.
 
 <figure id="fig:domain" data-latex-placement="!htb">
 <img src="./images/domain-model.png" />
@@ -62,7 +61,7 @@ full name of a user is stored as an Identity claim called `FullName`.
 
 Bison uses an onion architecture with three layers, each its own
 project. A layer may only depend on layers inside it.
-Figure [2](#fig:onion){reference-type="ref" reference="fig:onion"} shows
+Figure [2](#fig:onion) shows
 the layers and which classes live in each.
 
 <figure id="fig:onion" data-latex-placement="!htb">
@@ -74,7 +73,7 @@ layer.</figcaption>
 #### Core (inner layer).
 
 `Bison.Core` holds the domain model from
-Figure [1](#fig:domain){reference-type="ref" reference="fig:domain"}:
+Figure [1](#fig:domain):
 `Post`, `Observation`, `Comment`, `Proposal`, `Author` and `Taxon`. It
 also holds the DTOs used to pass data to the views, and domain rules
 such as the allowed picture licenses (`PictureLicenses`) and the media
@@ -109,7 +108,7 @@ entities directly.
 ## Architecture of deployed application
 
 Bison is a client-server application.
-Figure [3](#fig:deploy){reference-type="ref" reference="fig:deploy"}
+Figure [3](#fig:deploy)
 shows the deployed system.
 
 <figure id="fig:deploy" data-latex-placement="!htb">
@@ -143,7 +142,7 @@ to `/signin-github`.
 
 A GitHub Actions workflow builds and publishes the application on every
 push to `main` and deploys it to the App Service (see
-Section [2.1](#sec:build){reference-type="ref" reference="sec:build"}).
+Section [2.1](#sec:build)).
 
 ## User activities
 
@@ -192,8 +191,7 @@ the root endpoint (GET /), from the HTTP request to the completely
 rendered page.</figcaption>
 </figure>
 
-Figure [6](#fig:LoggedInUserActivity){reference-type="ref"
-reference="fig:LoggedInUserActivity"} shows a UML sequence diagram of a
+Figure [6](#fig:LoggedInUserActivity) shows a UML sequence diagram of a
 scenario, where an unauthorized user requests the root endpoint (GET /)
 of Bison, from the HTTP request to the completely rendered page. There
 are 3 different types of calls involved in this diagram: Firstly,
@@ -236,7 +234,7 @@ users can also attach video and audio to their observations. We thought
 this would make Bison better to use, since a photo is not always the
 best way to show what a user has seen. When creating an observation, a
 user can now upload a picture, a video or an audio file.
-Figure [7](#fig:form){reference-type="ref" reference="fig:form"} shows
+Figure [7](#fig:form) shows
 the upload form.
 
 <figure id="fig:form" data-latex-placement="H">
@@ -255,7 +253,7 @@ the media path, so no database changes were needed.
 When an observation is displayed, `TypeOfMedia` identifies the media
 type from the file extension, and `_Media.cshtml` displays the
 appropriate image, video or audio player.
-Figure [8](#fig:media){reference-type="ref" reference="fig:media"} shows
+Figure [8](#fig:media) shows
 an audio player and a video player on the public page. File handling is
 kept in the Web layer, which follows the onion architecture.
 
@@ -301,7 +299,7 @@ and deployment.
 
 # Process
 
-## Build, test, release, and deployment {#sec:build}
+## Build, test, release, and deployment
 
 The project is built, tested and deployed using GitHub Actions
 workflows.
@@ -348,13 +346,12 @@ secret credentials created by Azure itself.
 runs daily and closes inactive issues and PRs using `actions/stale@v9`
 (marked stale after 7 days and closed 4 days later).
 
-## Team work {#sec:teamwork}
+## Team work
 
 In our group, we organize our work with issues and a project board.
 Every task is written as an issue, and the board is a view of these
 issues, where each issue is a card and its column shows the status Todo,
-In Progress or Done. Figure [12](#fig:board){reference-type="ref"
-reference="fig:board"} shows the board right before hand-in. All 58
+In Progress or Done. Figure [12](#fig:board) shows the board right before hand-in. All 58
 cards are in Done, and Todo and In Progress are empty, so no task on the
 board is unresolved.
 
@@ -370,7 +367,7 @@ answers. With more time we would have disabled the button after the
 first click. We also thought of adding other features, such as letting
 users mark observations as favorites.
 
-Figure [13](#fig:flow){reference-type="ref" reference="fig:flow"} shows
+Figure [13](#fig:flow) shows
 how a task goes from an issue to the main branch. Someone creates an
 issue from our user story template and assigns it to themselves, and the
 card is in Todo. When the work starts, the card moves to In Progress and
@@ -392,7 +389,7 @@ days and not a few hours, and we deleted old branches regularly.
 
 ## How to make *Bison* work locally
 
-### Prerequisites {#local req}
+### Prerequisites
 
 The .NET project needs certain runtime to work:
 
@@ -402,7 +399,7 @@ The .NET project needs certain runtime to work:
 
 - .NET Runtime 8.0
 
-### Cloning the project {#cloning}
+### Cloning the project
 
 To run the application, you first need to clone the repository. You can
 use Git:\
@@ -424,8 +421,8 @@ title \"Bouffalant!\" should show.
 ### Running the tests
 
 Firstly, ensure that the requirements of the previous sections
-[2.3.1](#local req){reference-type="ref" reference="local req"} and
-[2.3.2](#cloning){reference-type="ref" reference="cloning"} have been
+[2.3.1](#local req) and
+[2.3.2](#cloning) have been
 met.\
 Then at the root of the cloned repository `Bison/` run: `dotnet test`.\
 Dotnet automatically runs all tests Bison package specified in Bison.sln
