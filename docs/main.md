@@ -234,7 +234,7 @@ users can also attach video and audio to their observations. We thought
 this would make Bison better to use, since a photo is not always the
 best way to show what a user has seen. When creating an observation, a
 user can now upload a picture, a video or an audio file.
-Figure [7](#fig:form) shows
+Figure [7](#fig:media) shows
 the upload form.
 
 <figure id="fig:media" data-latex-placement="H">
@@ -253,7 +253,7 @@ the media path, so no database changes were needed.
 When an observation is displayed, `TypeOfMedia` identifies the media
 type from the file extension, and `_Media.cshtml` displays the
 appropriate image, video or audio player.
-Figure [8](#fig:media) shows
+Figure [7](#fig:media) shows
 an audio player and a video player on the public page. File handling is
 kept in the Web layer, which follows the onion architecture.
 
@@ -300,7 +300,7 @@ workflows.
 
 ### Testing
 
-The workflow runs on every push, and on pull requests to the main
+The dotnet.yml workflow runs on every push, and on pull requests to the main
 branch. It sets up .NET 8 and Dafny, compiles the Dafny code to C#, runs
 restore to resolve .NET dependencies via NuGet and builds, installs
 Playwright's Chromium (needed in the automated tests), and runs the
@@ -314,7 +314,7 @@ tests in .NET. This catches failing tests before a change reaches
 
 ### Releases
 
-runs on releases with tags like v0.0.0. It publishes for win-x64,
+release.yml runs on releases with tags v* like v0.0.0. It publishes for win-x64,
 linux-x64 and osx-x64, zips them, and appends them to the GitHub
 release.\
 
@@ -325,7 +325,7 @@ release.\
 
 ### Deployment
 
-runs on pushes to main (or manually). A build job creates the
+main bdsagroup01bison.yml runs on pushes to main (or manually). A build job creates the
 application and publishes it for Azure, then uploads the artifact. A
 deploy job signs in to Azure and deploys with azure/webapps-deploy with
 secret credentials created by Azure itself.
@@ -337,7 +337,7 @@ secret credentials created by Azure itself.
 
 ### Issue and PR management
 
-runs daily and closes inactive issues and PRs using `actions/stale@v9`
+stale.yml runs daily and closes inactive issues and PRs using `actions/stale@v9`
 (marked stale after 7 days and closed 4 days later).
 
 ## Team work
