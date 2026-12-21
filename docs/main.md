@@ -1,12 +1,3 @@
----
-title: _Bison_ Project Report
-subtitle: ITU BDSA 2026 Group ``
-author:
-- "Eduard Kamburjan github:Edkamb"
-- ...
-numbersections: true
----
-
 **Analysis, Design and Software Architecture**
 
 **BSANDSA1KU**
