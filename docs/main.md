@@ -316,7 +316,7 @@ tests in .NET. This catches failing tests before a change reaches
 
 release.yml runs on releases with tags v* like v0.0.0. It publishes for win-x64,
 linux-x64 and osx-x64, zips them, and appends them to the GitHub
-release.\
+release.
 
 <figure id="fig:release workflow" data-latex-placement="H">
 <img src="./images/Release.jpg" style="width:50.0%" />
