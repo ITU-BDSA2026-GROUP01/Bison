@@ -1,8 +1,21 @@
-**Analysis, Design and Software Architecture**
+<div align="center">
 
-**BSANDSA1KU**
+<img src="./images/itu-logo.png" alt="IT-Universitetet i København" width="420">
 
-**Group01 Group Rapport**
+<br>
+
+# Analysis, Design and Software Architecture
+
+### BSANDSA1KU
+
+### Group01 Group Report
+
+
+December 21, 2026
+
+</div>
+
+---
 
 
 | **Name** | **ITU ID** | **GitHub handle** |
