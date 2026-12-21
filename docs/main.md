@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./images/itulogo.png" alt="IT-Universitetet i København" width="420">
+<img src="./images/itulogo.jpg" alt="IT-Universitetet i København" width="420">
 
 <br>
 
