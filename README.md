@@ -1,5 +1,8 @@
 # Bison
 
+Bouffalant! is a web application where users share observations of birds, and comment on them or propose another species.
+
+## Link to web:
 Azure link: https://bdsagroup01bison-gpbkd4aeeja0begf.denmarkeast-01.azurewebsites.net/
 
 ## Ethics:
@@ -44,3 +47,19 @@ If the automatic install fails, install the browser manually after building:
   ```bash
     pwsh test/BisonE2ETest/bin/Debug/net8.0/playwright.ps1 install chromium
   ```
+
+## Run locally
+Requires the .NET SDK 8.0
+
+Download the zip file for your system (win, linux...) from the Releases page and unzip it. Then run the program.
+
+```bash
+cd Bison/src/Bison.Web
+dotnet run
+```
+## Run all tests
+Run this in the root of the repository.
+
+```bash
+dotnet test
+```
