@@ -16,36 +16,13 @@ Co-authored-by: Tim Stefan Corell Nielsen tico@itu.dk
 2026-12-20
 :::
 
-+------------------------+------------------------------------------------------+-------------------+
-| ::: minipage           | ::: minipage                                         | ::: minipage      |
-| **Name**               | **ITU ID**                                           | **GitHub handle** |
-| :::                    | :::                                                  | :::               |
-+:=======================+:=====================================================+:==================+
-| ::: minipage           | ::: minipage                                         | ::: minipage      |
-| Asbjørn Käszner Raun   | ![image](./images/Asbjorn.jpg){width="\\linewidth"   | ottosteinman      |
-| :::                    | height="0.9\\rowh"}                                  | :::               |
-|                        | :::                                                  |                   |
-+------------------------+------------------------------------------------------+-------------------+
-| ::: minipage           | ::: minipage                                         | ::: minipage      |
-| Beytullah Mirac        | ![image](./images/Beytullah.jpg){width="\\linewidth" | Beytullah-Ozdemir |
-| Özdemir                | height="0.9\\rowh"}                                  | :::               |
-| :::                    | :::                                                  |                   |
-+------------------------+------------------------------------------------------+-------------------+
-| ::: minipage           | ::: minipage                                         | ::: minipage      |
-| Rasmus Johannes Anker  | ![image](./images/Rasmus.jpg){width="\\linewidth"    | Rasmus-Hansen     |
-| Hansen                 | height="0.9\\rowh"}                                  | :::               |
-| :::                    | :::                                                  |                   |
-+------------------------+------------------------------------------------------+-------------------+
-| ::: minipage           | ::: minipage                                         | ::: minipage      |
-| Ratish Shrestha        | ![image](./images/Ratish.jpg){width="\\linewidth"    | Rats07            |
-| :::                    | height="0.9\\rowh"}                                  | :::               |
-|                        | :::                                                  |                   |
-+------------------------+------------------------------------------------------+-------------------+
-| ::: minipage           | ::: minipage                                         | ::: minipage      |
-| Tim Stefan Corell      | ![image](./images/Tim.jpg){width="\\linewidth"       | timscn123         |
-| Nielsen                | height="0.9\\rowh"}                                  | :::               |
-| :::                    | :::                                                  |                   |
-+------------------------+------------------------------------------------------+-------------------+
+| **Name** | **ITU ID** | **GitHub handle** |
+|:--------:|:----------:|:-----------------:|
+| Asbjørn Käszner Raun | <img src="./images/Asbjorn.jpg" alt="ITU ID card of Asbjørn Käszner Raun" width="220"> | ottosteinman |
+| Beytullah Mirac Özdemir | <img src="./images/Beytullah.jpg" alt="ITU ID card of Beytullah Mirac Özdemir" width="220"> | Beytullah-Ozdemir |
+| Rasmus Johannes Anker Hansen | <img src="./images/Rasmus.jpg" alt="ITU ID card of Rasmus Johannes Anker Hansen" width="220"> | Rasmus-Hansen |
+| Ratish Shrestha | <img src="./images/Ratish.jpg" alt="ITU ID card of Ratish Shrestha" width="220"> | Rats07 |
+| Tim Stefan Corell Nielsen | <img src="./images/Tim.jpg" alt="ITU ID card of Tim Stefan Corell Nielsen" width="220"> | timscn123 |
 
 # Design & architecture
 
