@@ -237,10 +237,10 @@ user can now upload a picture, a video or an audio file.
 Figure [7](#fig:form) shows
 the upload form.
 
-<figure id="fig:form" data-latex-placement="H">
-
-<figcaption>The upload form with the size limits for each file type, the
-storage counter and the license selection.</figcaption>
+<figure id="fig:media" data-latex-placement="H">
+<img src="./images/feature.png" style="width:100.0%" />
+<figcaption>Public observations page with an audio player (top) and a
+video player (bottom).</figcaption>
 </figure>
 
 `PictureStorage` validates that the file type is allowed and that the
@@ -256,12 +256,6 @@ appropriate image, video or audio player.
 Figure [8](#fig:media) shows
 an audio player and a video player on the public page. File handling is
 kept in the Web layer, which follows the onion architecture.
-
-<figure id="fig:media" data-latex-placement="H">
-
-<figcaption>Public observations page with an audio player (top) and a
-video player (bottom).</figcaption>
-</figure>
 
 The new feature touches much of the existing application, so most of the
 work was making it fit in. Because the media view is shared, videos and
