@@ -1,20 +1,22 @@
-::: titlepage
-![image](./images/itulogo.jpg){width="100%"}
+<div align="center">
 
-**Analysis, Design and Software Architecture**
+<img src="./images/itulogo.jpg" alt="IT-Universitetet i København" width="420">
 
-**BSANDSA1KU**
+<br>
 
-**Group01 Group Rapport**
+# Analysis, Design and Software Architecture
 
-Co-authored-by: Asbjørn Käszner Raun arau@itu.dk\
-Co-authored-by: Beytullah Mirac Özdemir beyo@itu.dk\
-Co-authored-by: Rasmus Johannes Anker Hansen rajh@itu.dk\
-Co-authored-by: Ratish Shrestha rats@itu.dk\
-Co-authored-by: Tim Stefan Corell Nielsen tico@itu.dk
+### BSANDSA1KU
 
-2026-12-20
-:::
+### Group01 Group Report
+
+
+December 21, 2026
+
+</div>
+
+---
+
 
 | **Name** | **ITU ID** | **GitHub handle** |
 |:--------:|:----------:|:-----------------:|
@@ -30,8 +32,7 @@ Co-authored-by: Tim Stefan Corell Nielsen tico@itu.dk
 
 The domain model describes the concepts Bison is about: users share
 observations of birds, and other users comment on them or propose a
-different taxon. Figure [1](#fig:domain){reference-type="ref"
-reference="fig:domain"} shows the model.
+different taxon. Figure [1](#fig:domain) shows the model.
 
 <figure id="fig:domain" data-latex-placement="!htb">
 <img src="./images/domain-model.png" />
@@ -60,11 +61,11 @@ full name of a user is stored as an Identity claim called `FullName`.
 
 Bison uses an onion architecture with three layers, each its own
 project. A layer may only depend on layers inside it.
-Figure [2](#fig:onion){reference-type="ref" reference="fig:onion"} shows
+Figure [2](#fig:onion) shows
 the layers and which classes live in each.
 
 <figure id="fig:onion" data-latex-placement="!htb">
-<img src="./images/onion-temp.png" />
+<img src="./images/Onion.jpg" />
 <figcaption>The layers of Bison and the classes in each
 layer.</figcaption>
 </figure>
@@ -72,7 +73,7 @@ layer.</figcaption>
 #### Core (inner layer).
 
 `Bison.Core` holds the domain model from
-Figure [1](#fig:domain){reference-type="ref" reference="fig:domain"}:
+Figure [1](#fig:domain):
 `Post`, `Observation`, `Comment`, `Proposal`, `Author` and `Taxon`. It
 also holds the DTOs used to pass data to the views, and domain rules
 such as the allowed picture licenses (`PictureLicenses`) and the media
@@ -97,14 +98,17 @@ Pages and their page models, the Identity pages, the static files and
 in this layer, because it needs the web root path of ASP.NET to save
 uploaded files.
 
-Page models only call services. Services call repositories, and
-repositories call the database. Data flows back to the page as DTOs, so
-the views never see the database entities directly.
+Page models call the services, and the ones that handle uploads also
+call `PictureStorage`. Services call repositories, and repositories call
+the database. `PictureStorage` saves the files on disk and only the file
+path is stored in the database. Observations, comments and proposals
+flow back to the page as DTOs, so the views never see these database
+entities directly.
 
 ## Architecture of deployed application
 
 Bison is a client-server application.
-Figure [3](#fig:deploy){reference-type="ref" reference="fig:deploy"}
+Figure [3](#fig:deploy)
 shows the deployed system.
 
 <figure id="fig:deploy" data-latex-placement="!htb">
@@ -130,56 +134,98 @@ are stored on the file system of the App Service.
 
 The browser and the server communicate over HTTPS. Pages are fetched
 with GET requests, and forms, including file uploads, are sent with POST
-requests. After login, an Identity cookie identifies the user. \[If
-configured:\] Login with GitHub redirects the browser to GitHub and back
+requests. After login, an Identity cookie identifies the user.
+\[testing:\] Login with GitHub redirects the browser to GitHub and back
 to `/signin-github`.
 
 #### Deployment.
 
 A GitHub Actions workflow builds and publishes the application on every
 push to `main` and deploys it to the App Service (see
-Section [2.1](#sec:build){reference-type="ref" reference="sec:build"}).
+Section [2.1](#sec:build)).
 
 ## User activities
 
-*Illustrate typical scenarios of a user journey through your Bison
-application. That is, start illustrating the first page that is
-presented to a non-authorized user, illustrate what a non-authorized
-user can do with your Bison application, and finally illustrate what a
-user can do after authentication.\
-Make sure that the illustrations are in line with the actual behavior of
-your application.*
+### Unauthorized user
 
-When a user opens the bison application, they are put on the home page
-which displays the public timeline. This timeline includes all posts by
-other registered users, sorted by the most recent uploaded at the top. A
-user that is not registered/authorized can only view these public
-timelines and individual users' timelines. To be able to upload
-observation, proposal or comments, users must register by logging in.
+When a user is not logged in, opening the Bison application displays the
+public timeline, which shows all observations from registered users,
+sorted by the most recently uploaded observations at the top. An
+anonymous user can view the public timeline, an individual user's
+timeline and individual observations. However, they cannot create
+observations, comments or proposals. To perform these actions, the user
+must register or log in which requires entering their details and
+confirming their email.
 
-![Activity diagram of an unauthorized user's journey through the
-application](./images/Activity Diagram1.png){#fig:UserActivity
-width="50%"}
+<figure id="fig:UserActivity" data-latex-placement="!htb">
+<img src="./images/Activity Diagram1.png" style="width:50.0%" />
+<figcaption>Activity diagram of an unauthorized user’s journey through
+the application</figcaption>
+</figure>
 
-A registered user can post observations and reply to observations from
-other authorized users. They are also able to view their own private
-profile, which includes their observations, comments and proposals they
-have made.
+### Authorized user
+
+<figure id="fig:AuthorizedUserActivity" data-latex-placement="H">
+<img src="./images/AuthorizedActivityDiagram2.png"
+style="width:75.0%" />
+<figcaption>Activity diagram of an authorized user’s journey through the
+application</figcaption>
+</figure>
+
+When a logged in user opens the Bison application, similarly, they are
+taken to the public timeline where they can view all observations. From
+here, they can view their own timeline, create an observation, open an
+individual observation and add a comment and/or proposal. They can also
+open the \"About me\" page to view their account information and use the
+\"Forget me\" feature to delete their account. When deleting their
+account, they can choose whether they want to keep their observations
+online. Finally, the user can also log out and return to the anonymous
+public timeline view.
 
 ## Sequence of functionality/calls through Bison
 
-*With a UML sequence diagram, illustrate the flow of messages and data
-through your Bison application. Start with an HTTP request that is send
-by an unautho- rized user to the root endpoint of your application and
-end with the completely rendered web-page that is returned to the user.\
-Make sure that your illustration is complete. That is, likely for many
-of you there will be different kinds of "calls" and responses. Some HTTP
-calls and responses, some calls and responses in C# and likely some
-more. (Note the previous sentence is vague on purpose. I want that you
-create a complete illustration.)*
+<figure id="fig:LoggedInUserActivity" data-latex-placement="H">
+<img src="./images/Bison request.jpg" style="width:100.0%" />
+<figcaption>UML sequence diagram of an unauthorized user’s request to
+the root endpoint (GET /), from the HTTP request to the completely
+rendered page.</figcaption>
+</figure>
 
--yuck - UML seq diagram - like GoLang, http request from user sent -\>
-server
+Figure [6](#fig:LoggedInUserActivity) shows a UML sequence diagram of a
+scenario, where an unauthorized user requests the root endpoint (GET /)
+of Bison, from the HTTP request to the completely rendered page. There
+are 3 different types of calls involved in this diagram: Firstly,
+there's an HTTP request and responses between the browser and the
+server, then there's C# method calls between the objects in our layers,
+and SQL queries that EF-Core send the SQLite database. On top of that
+the dashed arrows are indicators of returns and responses, and the
+process is ordered in numbers.\
+
+At the start of the diagram, the browser, sends GET / without any login
+cookies (1). That request then passes through ASP.NET Core's middleware
+pipeline (2): no static file matches the path, which results in routing
+sending the request to the public page, authentication treating the user
+as anonymous, and authorization allowing access, since the page has no
+\[Authorize\] attribute. From there, ASP.NET Core calls OnGet on
+PublicModel(3).
+
+When all of that is complete, PublicModel then asks the service layer
+for the taxa and the first page of observations (4). PostService and
+PostRepository then run the two SQL queries against bison.db in the
+Infrastructure layer (5), resulting in it returning the rows (6). The
+repository then maps them to Taxon entities and ObservationDTOs from
+Core and returns them to PublicModel (7). PublicModel now returns the
+page (8), and ASP.NET Core asks the Razor views to render Public.cshtml
+with \_Layout (9). Because the user is anonymous, the upload form is
+left out, the observations are listed, and Login and Register links are
+shown (10).\
+
+Lastly, the finished HTML is returned to ASP.NET Core (11) and sent to
+the browser as a 200 OK response (12). The browser then requests the
+files that the page links to, which is stuff like: stylesheets, images
+and uploaded media (13). These are directly served by ASP.NET Core as
+static files, without running any page code, and with all of that
+completed, the page is now completely rendered for the user (14).
 
 ## Own Feature
 
@@ -188,13 +234,13 @@ users can also attach video and audio to their observations. We thought
 this would make Bison better to use, since a photo is not always the
 best way to show what a user has seen. When creating an observation, a
 user can now upload a picture, a video or an audio file.
-Figure [5](#fig:form){reference-type="ref" reference="fig:form"} shows
+Figure [7](#fig:media) shows
 the upload form.
 
-<figure id="fig:form" data-latex-placement="H">
-
-<figcaption>The upload form with the size limits for each file type, the
-storage counter and the license selection.</figcaption>
+<figure id="fig:media" data-latex-placement="H">
+<img src="./images/feature.png" style="width:100.0%" />
+<figcaption>Public observations page with an audio player (top) and a
+video player (bottom).</figcaption>
 </figure>
 
 `PictureStorage` validates that the file type is allowed and that the
@@ -207,15 +253,9 @@ the media path, so no database changes were needed.
 When an observation is displayed, `TypeOfMedia` identifies the media
 type from the file extension, and `_Media.cshtml` displays the
 appropriate image, video or audio player.
-Figure [6](#fig:media){reference-type="ref" reference="fig:media"} shows
+Figure [7](#fig:media) shows
 an audio player and a video player on the public page. File handling is
 kept in the Web layer, which follows the onion architecture.
-
-<figure id="fig:media" data-latex-placement="H">
-
-<figcaption>Public observations page with an audio player (top) and a
-video player (bottom).</figcaption>
-</figure>
 
 The new feature touches much of the existing application, so most of the
 work was making it fit in. Because the media view is shared, videos and
@@ -253,21 +293,19 @@ and deployment.
 
 # Process
 
-## Build, test, release, and deployment {#sec:build}
+## Build, test, release, and deployment
 
 The project is built, tested and deployed using GitHub Actions
 workflows.
 
 ### Testing
 
-The workflow runs on every push, and on pull requests to the main
+The dotnet.yml workflow runs on every push, and on pull requests to the main
 branch. It sets up .NET 8 and Dafny, compiles the Dafny code to C#, runs
 restore to resolve .NET dependencies via NuGet and builds, installs
 Playwright's Chromium (needed in the automated tests), and runs the
-tests in .NET.\
-This workflow runs continuously whenever new changes are proposed (via
-pull requests) or pushed to main and the branch where there's an open
-pull request, to catch failing tests.
+tests in .NET. This catches failing tests before a change reaches
+`main`.
 
 <figure id="fig:test workflow" data-latex-placement="H">
 <img src="./images/test workflow.jpg" style="width:50.0%" />
@@ -276,9 +314,9 @@ pull request, to catch failing tests.
 
 ### Releases
 
-runs on releases with tags like v0.0.0. It publishes for win-x64,
+release.yml runs on releases with tags v* like v0.0.0. It publishes for win-x64,
 linux-x64 and osx-x64, zips them, and appends them to the GitHub
-release.\
+release.
 
 <figure id="fig:release workflow" data-latex-placement="H">
 <img src="./images/Release.jpg" style="width:50.0%" />
@@ -287,7 +325,7 @@ release.\
 
 ### Deployment
 
-runs on pushes to main (or manually). A build job creates the
+main bdsagroup01bison.yml runs on pushes to main (or manually). A build job creates the
 application and publishes it for Azure, then uploads the artifact. A
 deploy job signs in to Azure and deploys with azure/webapps-deploy with
 secret credentials created by Azure itself.
@@ -299,18 +337,17 @@ secret credentials created by Azure itself.
 
 ### Issue and PR management
 
-runs daily and closes inactive issues and PRs using `actions/stale@v9`
+stale.yml runs daily and closes inactive issues and PRs using `actions/stale@v9`
 (marked stale after 7 days and closed 4 days later).
 
 ## Team work
 
-In our group, every task starts as an issue, and the project board gives
-us an overview of all of them. The board is a view of the issues. Each
-issue is a card, and its column shows its status, which is Todo, In
-Progress or Done. Figure [10](#fig:board){reference-type="ref"
-reference="fig:board"} shows the board. All 58 cards are in Done, and
-Todo and In Progress are empty. We have finished everything we needed
-to, so no feature is missing and no functionality is incomplete.
+In our group, we organize our work with issues and a project board.
+Every task is written as an issue, and the board is a view of these
+issues, where each issue is a card and its column shows the status Todo,
+In Progress or Done. Figure [12](#fig:board) shows the board right before hand-in. All 58
+cards are in Done, and Todo and In Progress are empty, so no task on the
+board is unresolved.
 
 <figure id="fig:board" data-latex-placement="H">
 <img src="./images/board1_waifu2x_photo_noise2_scale.png" />
@@ -318,41 +355,35 @@ to, so no feature is missing and no functionality is incomplete.
 58 in Done.</figcaption>
 </figure>
 
-After the presentation we added more functionality at the request of
-Debasmita, namely the storage counter that shows how much upload space
-is left. This is the part of the application that is least mature,
-because it came late and has had the least testing in use.
+One thing is still incomplete. Pressing Share several times quickly can
+create duplicate posts, because the button stays active until the server
+answers. With more time we would have disabled the button after the
+first click. We also thought of adding other features, such as letting
+users mark observations as favorites.
 
-Looking back, there is functionality we could have built with more time.
-An upvote system would let users vote between the proposals on an
-observation, so that the community decides which taxon fits best. That
-would make the proposal feature more useful, because today all proposals
-look equal.
+Figure [13](#fig:flow) shows
+how a task goes from an issue to the main branch. Someone creates an
+issue from our user story template and assigns it to themselves, and the
+card is in Todo. When the work starts, the card moves to In Progress and
+a feature branch is created. When the task is done, the developer opens
+a pull request. The workflow `dotnet.yml` builds the code and runs all
+tests, and a teammate must approve the pull request. If the checks fail
+or the review is not approved, the developer continues on the branch.
+When the pull request is merged into `main`, the card moves to Done.
 
-Figure [11](#fig:flow){reference-type="ref" reference="fig:flow"} shows
-the flow of a task. Someone creates an issue and assigns it to
-themselves. The issue starts in Todo and moves to In Progress when the
-work begins. The developer works on a feature branch and opens a pull
-request when the task is done. The workflow `dotnet.yml` builds and
-tests the code, and a teammate must approve the pull request. When it is
-merged into `main`, the issue moves to Done.
+We did not follow trunk-based development strictly. We split the tasks
+of each week between us, and a subtask was only merged when it was done,
+so that `main` always builds. Therefore our branches lived for a few
+days and not a few hours, and we deleted old branches regularly.
 
 <figure id="fig:flow" data-latex-placement="H">
-<span class="image placeholder"
-data-original-image-src="images/issue-flow.png"
-data-original-image-title="" width="\textwidth"></span>
+<img src="./images/issue-flow1.png" style="height:85.0%" />
 <figcaption>The flow from a new issue to a merge into main.</figcaption>
 </figure>
 
 ## How to make *Bison* work locally
 
-*There has to be some documentation on how to come from cloning your
-project to a running system. That is, all examiners have to know
-precisely what to do in which order. Likely, it is best to describe how
-we clone your project, which commands we have to execute, and what we
-are supposed to see then.*
-
-### Prerequisites {#local req}
+### Prerequisites
 
 The .NET project needs certain runtime to work:
 
@@ -362,10 +393,10 @@ The .NET project needs certain runtime to work:
 
 - .NET Runtime 8.0
 
-### Cloning the project {#cloning}
+### Cloning the project
 
-To run the application, you first need to clone the repository with
-Git:\
+To run the application, you first need to clone the repository. You can
+use Git:\
 `git clone https://github.com/ITU-BDSA2026-GROUP01/Bison`
 
 ### The application
@@ -376,7 +407,7 @@ This will build and run the webserver on the computer. The default
 configuration of the app is to use `https://localhost:7102`.
 
 Once the webserver has started, it will show the port used in the
-localhost URL. Finally open that URL in a browser and a page with the
+localhost URL. Finally, open that URL in a browser and a page with the
 title \"Bouffalant!\" should show.
 
 ## How to run test suite locally
@@ -384,8 +415,8 @@ title \"Bouffalant!\" should show.
 ### Running the tests
 
 Firstly, ensure that the requirements of the previous sections
-[2.3.1](#local req){reference-type="ref" reference="local req"} and
-[2.3.2](#cloning){reference-type="ref" reference="cloning"} has been
+[2.3.1](#local req) and
+[2.3.2](#cloning) have been
 met.\
 Then at the root of the cloned repository `Bison/` run: `dotnet test`.\
 Dotnet automatically runs all tests Bison package specified in Bison.sln
@@ -420,24 +451,40 @@ need a running server.
 
 ## License
 
-The project and code is licensed under the MIT license. We chose this
+The project and codes are licensed under the MIT license. We chose this
 license, so that other people can use our code with credits given.
 
 ## Use of AI
 
-*State which LLM(s) were used during development of your project. In
-case you were not using any, just state so. In case you were using an
-LLM to support your development, briefly describe when and how it was
-applied. In particular, describe how you validated the generated code.
-Reflect in writing to which degree the responses of the LLM were
-helpful. Discuss briefly if application of LLMs sped up your development
-or if the contrary was the case.*
+We used GitHub Copilot (including the AI in VS Code), Claude and
+ChatGPT, and one of us also ran a personal AI agent locally. The tools
+supported our own problem solving and did not replace it. We used them
+to understand error messages, to explain code and language features we
+did not know, and to suggest ways to solve a problem. In our README we
+set a rule for ourselves. When code is generated by an AI, the model is
+listed as co-author in the commit, we must understand the code fully,
+and we must test that the generated code works.
 
--CoPilot, Claude, TimsHomeCookedAIHermes, ChatGPT(?), VsCode Ai
+In practice, the AI worked like an extra teaching assistant when we were
+stuck. We pasted error messages into it to learn what they meant, and we
+used it for scaffolding and for updating the login system. The largest
+use was in week 11, when we refactored the project to fit the onion
+architecture. An AI helped us split the code into the projects Core,
+Infrastructure and Web and update the namespaces and tests. We also used
+it for parts of the Dafny filter and the About me page, and the locally
+run agent rewrote our tests when we moved from a web service to Razor
+Pages. GitHub's own Copilot feature suggested the title of our README.
 
--specifically the scaffolding and logon system updates where book was in
-derelict .net version older than 8.
+We validated the generated code in four ways. We ran the application
+locally and tried the feature by hand. Our automatic tests (unit tests,
+UI tests and end-to-end tests) ran on every push through the workflow
+`dotnet.yml`. A teammate had to approve every pull request, and we had
+to be able to explain the code in it. When the code was wrong, we
+corrected it ourselves.
 
--in great deal used to check if code worked and to debug error
-messages.\
-Use of AI? yes.. how much? yes.. which one? yes..
+Overall, the AI was helpful. It was especially good at pointing us in
+the right direction, explaining errors and showing a different way to
+solve a problem, and the code it generated needed our review before we
+could use it. It sped up our development whenever we were stuck, because
+we got feedback at once. It cost us time when it gave us code that we
+did not understand, since we then had to fix or rewrite it.
