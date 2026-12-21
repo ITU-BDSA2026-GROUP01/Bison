@@ -16,13 +16,45 @@ Co-authored-by: Tim Stefan Corell Nielsen tico@itu.dk
 2026-12-20
 :::
 
-| **Name** | **ITU ID** | **GitHub handle** |
-|:--------:|:----------:|:-----------------:|
-| Asbjørn Käszner Raun | <img src="./images/Asbjorn.jpg" alt="ITU ID card of Asbjørn Käszner Raun" width="220"> | ottosteinman |
-| Beytullah Mirac Özdemir | <img src="./images/Beytullah.jpg" alt="ITU ID card of Beytullah Mirac Özdemir" width="220"> | Beytullah-Ozdemir |
-| Rasmus Johannes Anker Hansen | <img src="./images/Rasmus.jpg" alt="ITU ID card of Rasmus Johannes Anker Hansen" width="220"> | Rasmus-Hansen |
-| Ratish Shrestha | <img src="./images/Ratish.jpg" alt="ITU ID card of Ratish Shrestha" width="220"> | Rats07 |
-| Tim Stefan Corell Nielsen | <img src="./images/Tim.jpg" alt="ITU ID card of Tim Stefan Corell Nielsen" width="220"> | timscn123 |
+---
+title: _Bison_ Project Report
+subtitle: ITU BDSA 2026 Group ``
+author:
+- "Eduard Kamburjan github:Edkamb"
+- ...
+numbersections: true
+---
+
++------------------------+------------------------------------------------------+-------------------+
+| ::: minipage           | ::: minipage                                         | ::: minipage      |
+| **Name**               | **ITU ID**                                           | **GitHub handle** |
+| :::                    | :::                                                  | :::               |
++:=======================+:=====================================================+:==================+
+| ::: minipage           | ::: minipage                                         | ::: minipage      |
+| Asbjørn Käszner Raun   | ![image](./images/Asbjorn.jpg){width="\\linewidth"   | ottosteinman      |
+| :::                    | height="0.9\\rowh"}                                  | :::               |
+|                        | :::                                                  |                   |
++------------------------+------------------------------------------------------+-------------------+
+| ::: minipage           | ::: minipage                                         | ::: minipage      |
+| Beytullah Mirac        | ![image](./images/Beytullah.jpg){width="\\linewidth" | Beytullah-Ozdemir |
+| Özdemir                | height="0.9\\rowh"}                                  | :::               |
+| :::                    | :::                                                  |                   |
++------------------------+------------------------------------------------------+-------------------+
+| ::: minipage           | ::: minipage                                         | ::: minipage      |
+| Rasmus Johannes Anker  | ![image](./images/Rasmus.jpg){width="\\linewidth"    | Rasmus-Hansen     |
+| Hansen                 | height="0.9\\rowh"}                                  | :::               |
+| :::                    | :::                                                  |                   |
++------------------------+------------------------------------------------------+-------------------+
+| ::: minipage           | ::: minipage                                         | ::: minipage      |
+| Ratish Shrestha        | ![image](./images/Ratish.jpg){width="\\linewidth"    | Rats07            |
+| :::                    | height="0.9\\rowh"}                                  | :::               |
+|                        | :::                                                  |                   |
++------------------------+------------------------------------------------------+-------------------+
+| ::: minipage           | ::: minipage                                         | ::: minipage      |
+| Tim Stefan Corell      | ![image](./images/Tim.jpg){width="\\linewidth"       | timscn123         |
+| Nielsen                | height="0.9\\rowh"}                                  | :::               |
+| :::                    | :::                                                  |                   |
++------------------------+------------------------------------------------------+-------------------+
 
 # Design & architecture
 
@@ -64,7 +96,7 @@ Figure [2](#fig:onion){reference-type="ref" reference="fig:onion"} shows
 the layers and which classes live in each.
 
 <figure id="fig:onion" data-latex-placement="!htb">
-<img src="./images/onion-temp.png" />
+<img src="./images/Onion.jpg" />
 <figcaption>The layers of Bison and the classes in each
 layer.</figcaption>
 </figure>
@@ -97,9 +129,12 @@ Pages and their page models, the Identity pages, the static files and
 in this layer, because it needs the web root path of ASP.NET to save
 uploaded files.
 
-Page models only call services. Services call repositories, and
-repositories call the database. Data flows back to the page as DTOs, so
-the views never see the database entities directly.
+Page models call the services, and the ones that handle uploads also
+call `PictureStorage`. Services call repositories, and repositories call
+the database. `PictureStorage` saves the files on disk and only the file
+path is stored in the database. Observations, comments and proposals
+flow back to the page as DTOs, so the views never see these database
+entities directly.
 
 ## Architecture of deployed application
 
@@ -142,44 +177,87 @@ Section [2.1](#sec:build){reference-type="ref" reference="sec:build"}).
 
 ## User activities
 
-*Illustrate typical scenarios of a user journey through your Bison
-application. That is, start illustrating the first page that is
-presented to a non-authorized user, illustrate what a non-authorized
-user can do with your Bison application, and finally illustrate what a
-user can do after authentication.\
-Make sure that the illustrations are in line with the actual behavior of
-your application.*
+### Unauthorized user
 
-When a user opens the bison application, they are put on the home page
-which displays the public timeline. This timeline includes all posts by
-other registered users, sorted by the most recent uploaded at the top. A
-user that is not registered/authorized can only view these public
-timelines and individual users' timelines. To be able to upload
-observation, proposal or comments, users must register by logging in.
+When a user is not logged in, opening the Bison application displays the
+public timeline, which shows all observations from registered users,
+sorted by the most recently uploaded observations at the top. An
+anonymous user can view the public timeline, an individual user's
+timeline and individual observations. However, they cannot create
+observations, comments or proposals. To perform these actions, the user
+must register or log in which requires entering their details and
+confirming their email.
 
-![Activity diagram of an unauthorized user's journey through the
-application](./images/Activity Diagram1.png){#fig:UserActivity
-width="50%"}
+<figure id="fig:UserActivity" data-latex-placement="!htb">
+<img src="./images/Activity Diagram1.png" style="width:50.0%" />
+<figcaption>Activity diagram of an unauthorized user’s journey through
+the application</figcaption>
+</figure>
 
-A registered user can post observations and reply to observations from
-other authorized users. They are also able to view their own private
-profile, which includes their observations, comments and proposals they
-have made.
+### Authorized user
+
+<figure id="fig:AuthorizedUserActivity" data-latex-placement="H">
+<img src="./images/AuthorizedActivityDiagram2.png"
+style="width:75.0%" />
+<figcaption>Activity diagram of an authorized user’s journey through the
+application</figcaption>
+</figure>
+
+When a logged in user opens the Bison application, similarly, they are
+taken to the public timeline where they can view all observations. From
+here, they can view their own timeline, create an observation, open an
+individual observation and add a comment and/or proposal. They can also
+open the \"About me\" page to view their account information and use the
+\"Forget me\" feature to delete their account. When deleting their
+account, they can choose whether they want to keep their observations
+online. Finally, the user can also log out and return to the anonymous
+public timeline view.
 
 ## Sequence of functionality/calls through Bison
 
-*With a UML sequence diagram, illustrate the flow of messages and data
-through your Bison application. Start with an HTTP request that is send
-by an unautho- rized user to the root endpoint of your application and
-end with the completely rendered web-page that is returned to the user.\
-Make sure that your illustration is complete. That is, likely for many
-of you there will be different kinds of "calls" and responses. Some HTTP
-calls and responses, some calls and responses in C# and likely some
-more. (Note the previous sentence is vague on purpose. I want that you
-create a complete illustration.)*
+<figure id="fig:LoggedInUserActivity" data-latex-placement="H">
+<img src="./images/Bison request.jpg" style="width:100.0%" />
+<figcaption>UML sequence diagram of an unauthorized user’s request to
+the root endpoint (GET /), from the HTTP request to the completely
+rendered page.</figcaption>
+</figure>
 
--yuck - UML seq diagram - like GoLang, http request from user sent -\>
-server
+Figure [6](#fig:LoggedInUserActivity){reference-type="ref"
+reference="fig:LoggedInUserActivity"} shows a UML sequence diagram of a
+scenario, where an unauthorized user requests the root endpoint (GET /)
+of Bison, from the HTTP request to the completely rendered page. There
+are 3 different types of calls involved in this diagram: Firstly,
+there's an HTTP request and responses between the browser and the
+server, then there's C# method calls between the objects in our layers,
+and SQL queries that EF-Core send the SQLite database. On top of that
+the dashed arrows are indicators of returns and responses, and the
+process is ordered in numbers.\
+
+At the start of the diagram, the browser, sends GET / without any login
+cookies (1). That request then passes through ASP.NET Core's middleware
+pipeline (2): no static file matches the path, which results in routing
+sending the request to the public page, authentication treating the user
+as anonymous, and authorization allowing access, since the page has no
+\[Authorize\] attribute. From there, ASP.NET Core calls OnGet on
+PublicModel(3).
+
+When all of that is complete, PublicModel then asks the service layer
+for the taxa and the first page of observations (4). PostService and
+PostRepository then run the two SQL queries against bison.db in the
+Infrastructure layer (5), resulting in it returning the rows (6). The
+repository then maps them to Taxon entities and ObservationDTOs from
+Core and returns them to PublicModel (7). PublicModel now returns the
+page (8), and ASP.NET Core asks the Razor views to render Public.cshtml
+with \_Layout (9). Because the user is anonymous, the upload form is
+left out, the observations are listed, and Login and Register links are
+shown (10).\
+
+Lastly, the finished HTML is returned to ASP.NET Core (11) and sent to
+the browser as a 200 OK response (12). The browser then requests the
+files that the page links to, which is stuff like: stylesheets, images
+and uploaded media (13). These are directly served by ASP.NET Core as
+static files, without running any page code, and with all of that
+completed, the page is now completely rendered for the user (14).
 
 ## Own Feature
 
@@ -188,7 +266,7 @@ users can also attach video and audio to their observations. We thought
 this would make Bison better to use, since a photo is not always the
 best way to show what a user has seen. When creating an observation, a
 user can now upload a picture, a video or an audio file.
-Figure [5](#fig:form){reference-type="ref" reference="fig:form"} shows
+Figure [7](#fig:form){reference-type="ref" reference="fig:form"} shows
 the upload form.
 
 <figure id="fig:form" data-latex-placement="H">
@@ -207,7 +285,7 @@ the media path, so no database changes were needed.
 When an observation is displayed, `TypeOfMedia` identifies the media
 type from the file extension, and `_Media.cshtml` displays the
 appropriate image, video or audio player.
-Figure [6](#fig:media){reference-type="ref" reference="fig:media"} shows
+Figure [8](#fig:media){reference-type="ref" reference="fig:media"} shows
 an audio player and a video player on the public page. File handling is
 kept in the Web layer, which follows the onion architecture.
 
@@ -302,15 +380,15 @@ secret credentials created by Azure itself.
 runs daily and closes inactive issues and PRs using `actions/stale@v9`
 (marked stale after 7 days and closed 4 days later).
 
-## Team work
+## Team work {#sec:teamwork}
 
-In our group, every task starts as an issue, and the project board gives
-us an overview of all of them. The board is a view of the issues. Each
-issue is a card, and its column shows its status, which is Todo, In
-Progress or Done. Figure [10](#fig:board){reference-type="ref"
-reference="fig:board"} shows the board. All 58 cards are in Done, and
-Todo and In Progress are empty. We have finished everything we needed
-to, so no feature is missing and no functionality is incomplete.
+In our group, we organize our work with issues and a project board.
+Every task is written as an issue, and the board is a view of these
+issues, where each issue is a card and its column shows the status Todo,
+In Progress or Done. Figure [12](#fig:board){reference-type="ref"
+reference="fig:board"} shows the board right before hand-in. All 58
+cards are in Done, and Todo and In Progress are empty, so no task on the
+board is unresolved.
 
 <figure id="fig:board" data-latex-placement="H">
 <img src="./images/board1_waifu2x_photo_noise2_scale.png" />
@@ -318,39 +396,33 @@ to, so no feature is missing and no functionality is incomplete.
 58 in Done.</figcaption>
 </figure>
 
-After the presentation we added more functionality at the request of
-Debasmita, namely the storage counter that shows how much upload space
-is left. This is the part of the application that is least mature,
-because it came late and has had the least testing in use.
+One thing is still incomplete. Pressing Share several times quickly can
+create duplicate posts, because the button stays active until the server
+answers. With more time we would have disabled the button after the
+first click. We also thought of adding other features, such as letting
+users mark observations as favorites.
 
-Looking back, there is functionality we could have built with more time.
-An upvote system would let users vote between the proposals on an
-observation, so that the community decides which taxon fits best. That
-would make the proposal feature more useful, because today all proposals
-look equal.
+Figure [13](#fig:flow){reference-type="ref" reference="fig:flow"} shows
+how a task goes from an issue to the main branch. Someone creates an
+issue from our user story template and assigns it to themselves, and the
+card is in Todo. When the work starts, the card moves to In Progress and
+a feature branch is created. When the task is done, the developer opens
+a pull request. The workflow `dotnet.yml` builds the code and runs all
+tests, and a teammate must approve the pull request. If the checks fail
+or the review is not approved, the developer continues on the branch.
+When the pull request is merged into `main`, the card moves to Done.
 
-Figure [11](#fig:flow){reference-type="ref" reference="fig:flow"} shows
-the flow of a task. Someone creates an issue and assigns it to
-themselves. The issue starts in Todo and moves to In Progress when the
-work begins. The developer works on a feature branch and opens a pull
-request when the task is done. The workflow `dotnet.yml` builds and
-tests the code, and a teammate must approve the pull request. When it is
-merged into `main`, the issue moves to Done.
+We did not follow trunk-based development strictly. We split the tasks
+of each week between us, and a subtask was only merged when it was done,
+so that `main` always builds. Therefore our branches lived for a few
+days and not a few hours, and we deleted old branches regularly.
 
 <figure id="fig:flow" data-latex-placement="H">
-<span class="image placeholder"
-data-original-image-src="images/issue-flow.png"
-data-original-image-title="" width="\textwidth"></span>
+<img src="./images/issue-flow1.png" style="height:85.0%" />
 <figcaption>The flow from a new issue to a merge into main.</figcaption>
 </figure>
 
 ## How to make *Bison* work locally
-
-*There has to be some documentation on how to come from cloning your
-project to a running system. That is, all examiners have to know
-precisely what to do in which order. Likely, it is best to describe how
-we clone your project, which commands we have to execute, and what we
-are supposed to see then.*
 
 ### Prerequisites {#local req}
 
@@ -385,7 +457,7 @@ title \"Bouffalant!\" should show.
 
 Firstly, ensure that the requirements of the previous sections
 [2.3.1](#local req){reference-type="ref" reference="local req"} and
-[2.3.2](#cloning){reference-type="ref" reference="cloning"} has been
+[2.3.2](#cloning){reference-type="ref" reference="cloning"} have been
 met.\
 Then at the root of the cloned repository `Bison/` run: `dotnet test`.\
 Dotnet automatically runs all tests Bison package specified in Bison.sln
@@ -420,24 +492,40 @@ need a running server.
 
 ## License
 
-The project and code is licensed under the MIT license. We chose this
+The project and codes are licensed under the MIT license. We chose this
 license, so that other people can use our code with credits given.
 
 ## Use of AI
 
-*State which LLM(s) were used during development of your project. In
-case you were not using any, just state so. In case you were using an
-LLM to support your development, briefly describe when and how it was
-applied. In particular, describe how you validated the generated code.
-Reflect in writing to which degree the responses of the LLM were
-helpful. Discuss briefly if application of LLMs sped up your development
-or if the contrary was the case.*
+We used GitHub Copilot (including the AI in VS Code), Claude and
+ChatGPT, and one of us also ran a personal AI agent locally. The tools
+supported our own problem solving and did not replace it. We used them
+to understand error messages, to explain code and language features we
+did not know, and to suggest ways to solve a problem. In our README we
+set a rule for ourselves. When code is generated by an AI, the model is
+listed as co-author in the commit, we must understand the code fully,
+and we must test that the generated code works.
 
--CoPilot, Claude, TimsHomeCookedAIHermes, ChatGPT(?), VsCode Ai
+In practice, the AI worked like an extra teaching assistant when we were
+stuck. We pasted error messages into it to learn what they meant, and we
+used it for scaffolding and for updating the login system. The largest
+use was in week 11, when we refactored the project to fit the onion
+architecture. An AI helped us split the code into the projects Core,
+Infrastructure and Web and update the namespaces and tests. We also used
+it for parts of the Dafny filter and the About me page, and the locally
+run agent rewrote our tests when we moved from a web service to Razor
+Pages. GitHub's own Copilot feature suggested the title of our README.
 
--specifically the scaffolding and logon system updates where book was in
-derelict .net version older than 8.
+We validated the generated code in four ways. We ran the application
+locally and tried the feature by hand. Our automatic tests (unit tests,
+UI tests and end-to-end tests) ran on every push through the workflow
+`dotnet.yml`. A teammate had to approve every pull request, and we had
+to be able to explain the code in it. When the code was wrong, we
+corrected it ourselves.
 
--in great deal used to check if code worked and to debug error
-messages.\
-Use of AI? yes.. how much? yes.. which one? yes..
+Overall, the AI was helpful. It was especially good at pointing us in
+the right direction, explaining errors and showing a different way to
+solve a problem, and the code it generated needed our review before we
+could use it. It sped up our development whenever we were stuck, because
+we got feedback at once. It cost us time when it gave us code that we
+did not understand, since we then had to fix or rewrite it.
