@@ -135,8 +135,8 @@ are stored on the file system of the App Service.
 
 The browser and the server communicate over HTTPS. Pages are fetched
 with GET requests, and forms, including file uploads, are sent with POST
-requests. After login, an Identity cookie identifies the user. \[If
-configured:\] Login with GitHub redirects the browser to GitHub and back
+requests. After login, an Identity cookie identifies the user.
+\[testing:\] Login with GitHub redirects the browser to GitHub and back
 to `/signin-github`.
 
 #### Deployment.
@@ -312,10 +312,8 @@ The workflow runs on every push, and on pull requests to the main
 branch. It sets up .NET 8 and Dafny, compiles the Dafny code to C#, runs
 restore to resolve .NET dependencies via NuGet and builds, installs
 Playwright's Chromium (needed in the automated tests), and runs the
-tests in .NET.\
-This workflow runs continuously whenever new changes are proposed (via
-pull requests) or pushed to main and the branch where there's an open
-pull request, to catch failing tests.
+tests in .NET. This catches failing tests before a change reaches
+`main`.
 
 <figure id="fig:test workflow" data-latex-placement="H">
 <img src="./images/test workflow.jpg" style="width:50.0%" />
@@ -406,8 +404,8 @@ The .NET project needs certain runtime to work:
 
 ### Cloning the project {#cloning}
 
-To run the application, you first need to clone the repository with
-Git:\
+To run the application, you first need to clone the repository. You can
+use Git:\
 `git clone https://github.com/ITU-BDSA2026-GROUP01/Bison`
 
 ### The application
@@ -418,7 +416,7 @@ This will build and run the webserver on the computer. The default
 configuration of the app is to use `https://localhost:7102`.
 
 Once the webserver has started, it will show the port used in the
-localhost URL. Finally open that URL in a browser and a page with the
+localhost URL. Finally, open that URL in a browser and a page with the
 title \"Bouffalant!\" should show.
 
 ## How to run test suite locally
